@@ -26,9 +26,9 @@ A full-stack **Student Portal Web Application** built as the Startocode Fullstac
 * **Landing Page (`/`)** — Clean introductory page with a consistent navigation bar, hero overview, call-to-action button leading to the registration form, and footer.
 * **Student Registration (`/register`)** — Collects personal, contact, origin, next-of-kin, and academic details alongside a profile image upload (`PNG`, `JPG`, `JPEG`, `WEBP`, up to 5 MB).
   * Client- and server-side validation for required fields, email format, phone length, date of birth, and JAMB score (`0–400`).
-  * Dynamic **State of Origin** and **Local Government** `<select>` dropdowns populated asynchronously via JavaScript.
-  * Saves uploaded images securely under `static/uploads/profiles/` while storing the generated filename in MySQL. Automatically cleans up the file if the database insert fails.
-  * Supports both standard `POST` (with Post/Redirect/Get to `/dashboard`) and AJAX submission via `/api/submit-student`.
+  * Dynamic **State of Origin** and **Local Government** `<select>` dropdowns populated asynchronously via JavaScript (`states.js`).
+  * Saves uploaded images securely under `static/uploads/profiles/` while storing the generated filename in MySQL, with automatic cleanup if the database insert fails.
+  * Supports both standard `POST` (Post/Redirect/Get to `/dashboard`) and AJAX submission via `/api/submit-student`.
 * **Students Dashboard (`/dashboard`)** — Paginated table of registered students fetched from MySQL with live filtering by name, admission status, gender, and minimum JAMB score via `/api/filter-students`.
 * **Student Profile & Status Management (`/student/<id>`)** — Displays a student's complete record and portrait, plus an asynchronous dropdown to update `admission_status` (`undecided`, `admitted`, `deferred`, `rejected`) via `/api/students/<id>/status`.
 
@@ -54,36 +54,40 @@ startocode-student-portal/
 ├── requirements.txt
 ├── schema.sql
 ├── app.py
+├── docs/
+│   └── screenshots/
+│       ├── landing.png
+│       ├── register.png
+│       ├── dashboard.png
+│       └── profile.png
 └── static/
     ├── css/
     │   ├── home.css
     │   ├── profile.css
     │   ├── registrationForm.css
-    │   ├── stylesheet.css
-    │   
+    │   └── stylesheet.css
     ├── scripts/
-    │   ├── states.js
     │   ├── home.js
     │   ├── intro.js
-    │   └── jquery.js
-    │   └── layout.js
-    │   └── profile.js
-    │   └── registrationForm.js
-    │
+    │   ├── jquery.js
+    │   ├── layout.js
+    │   ├── profile.js
+    │   ├── registrationForm.js
+    │   └── states.js
     ├── template/
-    │   ├── index.html
     │   ├── base.html
     │   ├── footer.html
     │   ├── header.html
+    │   ├── index.html
     │   └── student/
-    │       ├── registration/
-    │       │   └── registrationForm.html
     │       ├── dashboard/
     │       │   └── home.html
-    │       │   └── profile.html
-    │       
+    │       ├── profile.html
+    │       └── registration/
+    │           └── registrationForm.html
     └── uploads/
         └── profiles/
+            ├── .gitkeep
             └── profile.png
 ```
 
@@ -102,18 +106,20 @@ startocode-student-portal/
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/<your-username>/startocode-student-portal.git
+   git clone https://github.com/grunitzky-gilbert/startocode-student-portal.git
    cd startocode-student-portal
    ```
 
 2. **Create and activate a virtual environment**
 
-   ```bash
+   ```powershell
    python -m venv .venv
    
-   # Windows (PowerShell / CMD)
-   .venv\Scripts\activate
-   
+   # Windows (PowerShell)
+   .venv\Scripts\Activate.ps1
+   ```
+
+   ```bash
    # macOS / Linux
    source .venv/bin/activate
    ```
@@ -130,15 +136,21 @@ startocode-student-portal/
    mysql -u root -p < schema.sql
    ```
 
-   *(The `studentRecords` table is also created automatically when running `app.py`.)*
+   *(The `studentRecords` table is also created automatically on startup via `init_db()`.)*
 
 5. **Configure environment variables**
 
+   ```powershell
+   # Windows (PowerShell)
+   Copy-Item .env.example .env
+   ```
+
    ```bash
+   # macOS / Linux
    cp .env.example .env
    ```
 
-   Edit `.env` with your local MySQL credentials and a secure `SECRET_KEY`. **Never commit `.env` to Git.**
+   Edit `.env` with your local MySQL credentials and a strong `SECRET_KEY`. **Never commit `.env` to Git.**
 
 6. **Run the application**
 
@@ -232,7 +244,7 @@ CREATE TABLE IF NOT EXISTS studentRecords (
 
 ## Screenshots
 
-> Add your screenshots to a `docs/screenshots/` folder and update the paths below.
+> Capture your pages and save them under `docs/screenshots/` so the previews below render on GitHub.
 
 | Landing Page | Registration Form |
 | :---: | :---: |
