@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}
+    <title>Startocode</title>
+  {% endblock%}
+  {% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/stylesheet.css') }}" >
+  {% endblock%}
+  {%block content %}
+      {% with name="Get Started" %}
+        {% include 'header.html' %}
+      {% endwith %}
+      <div class="introSection">
+        <section class="hero-intro" aria-labelledby="hero-heading">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="hero-badge">AI-Driven IT Learning</span>
+            <h1 id="hero-heading" class="hero-title">Student Main Portal</h1>
+            <p class="hero-subtitle">
+              Register and enroll in hands-on online IT courses where dedicated
+              AI tutors guide every lesson, run interactive quizzes, and grade
+              your progress automatically.
+            </p>
+
+            <div class="hero-actions">
+              <a href="{{ url_for('registrationPage') }}" id="register-cta" class="btn-primary">
+                Register & Enroll
+              </a>
+              <a href="#how-it-works" class="btn-secondary">
+                How AI Tutoring Works
+              </a>
+            </div>
+
+            <ul class="hero-highlights">
+              <li><strong>AI Tutors:</strong> Instant explanations & code guidance</li>
+              <li><strong>Smart Quizzes:</strong> Practice checks & assessments</li>
+              <li><strong>Auto Grading:</strong> Fast feedback & score tracking</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual">
+            <div class="ai-preview-card" id="ai-feature-card">
+              <div class="ai-card-header">
+                <span class="status-dot"></span>
+                <span>AI Tutor & Grading Engine</span>
+              </div>
+              <p class="ai-card-prompt" id="ai-preview-text">
+                "Ready to register? Once enrolled, your AI tutor walks you through
+                IT modules, quizzes you after each topic, and grades your work."
+              </p>
+              <div class="ai-card-tabs" role="tablist" aria-label="Portal capabilities">
+                <button type="button" class="tab-btn active" data-mode="tutor">AI Tutors</button>
+                <button type="button" class="tab-btn" data-mode="quizzes">Quizzes</button>
+                <button type="button" class="tab-btn" data-mode="grading">Grading</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="features-strip" aria-label="Portal features">
+        <div class="feature-card">
+          <h2>1. Register & Enroll</h2>
+          <p>Create your student profile and pick your IT track in minutes.</p>
+        </div>
+        <div class="feature-card">
+          <h2>2. Learn With AI Tutors</h2>
+          <p>Get step-by-step explanations and help whenever you get stuck.</p>
+        </div>
+        <div class="feature-card">
+          <h2>3. Quizzes & Grading</h2>
+          <p>Take structured quizzes and receive clear, consistent grading.</p>
+        </div>
+      </section>
+      {% include 'footer.html' %}
+    </div>
+  {% endblock %}  
+
+  {%block js %}
+    <script type="module" src="{{ url_for('static', filename='scripts/intro.js') }}"></script>
+  {% endblock %}
+

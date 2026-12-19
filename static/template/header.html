@@ -1,0 +1,25 @@
+<div class="introHeader" id="site-introHeader">
+  <nav class="navBar" aria-label="Navigation">
+    <ul class="nav-list">
+      <li>
+        <a href="{{ url_for('landingPage') }}" class="nav-link active" aria-current="page">
+          <img id="logo" src="{{ url_for('static', filename='icons/favicon.png') }}" alt="startocode" width="100" height="50" />
+        </a>
+      </li>
+      <li {% if name == "HOME" %} class="active" {% endif %}>
+        <a href="{{ url_for('landingPage') }}" class="nav-link">HOME</a>
+      </li>
+      {% set target_name = (name or '') | lower | trim %}
+
+      <li {% if target_name in ["get started", "dashboard"] %} class="active" {% endif %}>
+        {% if target_name == "get started" %}
+          <a href="{{ url_for('registrationPage') }}">Get Started</a>
+        {% elif target_name == "dashboard" %}
+          <a href="{{ url_for('dashboardPage') }}">Dashboard</a>
+        {% else %}
+          <a href="{{ url_for('landingPage') }}"></a>
+        {% endif %}
+      </li>
+    </ul>
+  </nav>
+</div>

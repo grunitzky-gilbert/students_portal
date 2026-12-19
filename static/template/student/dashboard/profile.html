@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}
+  <title>{{ student.full_name }} — Student Profile</title>
+{% endblock%}
+{% block styles %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}" type="text/css" />
+{% endblock%}
+
+{%block content %}
+    {% with name="dashboard" %}
+        {% include 'header.html' %}
+    {% endwith %}
+    <div class="page-container">
+        <section class="profile-layout" data-student-id="{{ student.id }}">
+            <!-- Left ID Card -->
+            <aside class="profile-card">
+                <div class="avatar-wrap" aria-hidden="true">
+                    <svg viewBox="0 0 120 120" class="avatar-svg">
+                        <circle cx="60" cy="40" r="22" fill="#2d3138" />
+                        <path d="M20 112c2-24 19-38 40-38s38 14 40 38" fill="#2d3138" />
+                        <path d="M38 35c2-15 14-23 26-22 12 1 19 8 20 18-10-4-23-4-46 4z" fill="#1d2024" />
+                    </svg>
+                </div>
+                <h1 class="student-name">{{ student.first_name }} {{ student.middle_name }} {{ student.last_name }}</h1>
+                <span id="status-badge" class="status-badge">{{ student.admission_status }}</span>
+            </aside>
+
+            <!-- Right Personal Info -->
+            <div class="info-column">
+                <div class="section-bar">Personal Information</div>
+                <dl class="info-list">
+                <div class="info-row">
+                    <dt>Email:</dt>
+                    <dd>{{ student.email }}</dd>
+                </div>
+                <div class="info-row">
+                    <dt>Gender:</dt>
+                    <dd>{{ student.gender }}</dd>
+                </div>
+                <div class="info-row">
+                    <dt>Phone Number:</dt>
+                    <dd>{{ student.phone_number }}</dd>
+                </div>
+                <div class="info-row">
+                    <dt>Date Of Birth:</dt>
+                    <dd>{{ student.dob }}</dd>
+                </div>
+                <div class="info-row">
+                    <dt>Address:</dt>
+                    <dd>{{ student.address }}</dd>
+                </div>
+                </dl>
+            </div>
+        </section>
+        <!-- Other Information -->
+        <section class="section-block">
+        <div class="section-bar section-bar--full">Other Information</div>
+        <div class="grid-two">
+            <p class="field-inline">
+            <span class="label">State Of Origin:</span>
+            <span class="value">{{ student.state_of_origin }}</span>
+            </p>
+            <p class="field-inline">
+            <span class="label">Local Govt:</span>
+            <span class="value">{{ student.local_government }}</span>
+            </p>
+        </div>
+        </section>
+
+        <!-- Academics Related Information -->
+        <section class="section-block">
+        <div class="section-bar section-bar--full">Academics Related Information</div>
+        <div class="grid-academics">
+            <p class="field-inline">
+            <span class="label">Next Of Kin:</span>
+            <span class="value">{{ student.next_of_kin }}</span>
+            </p>
+            <p class="field-inline">
+            <span class="label">Jamb Score:</span>
+            <span class="value">{{ student.jamb_score }}</span>
+            </p>
+            <p class="field-inline">
+            <span class="label">Status:</span>
+            <span id="status-text" class="value">{{ student.admission_status }}</span>
+            </p>
+            <div class="field-inline status-control">
+            <label for="change-status" class="label">Change Status:</label>
+            <select id="change-status" class="status-select">
+                <option value="" disabled selected>Change-Status</option>
+                <option value="undecided">undecided</option>
+                <option value="admitted">admitted</option>
+                <option value="deferred">deferred</option>
+                <option value="rejected">rejected</option>
+            </select>
+            </div>
+        </div>
+        <div id="feedback-msg" class="feedback-msg" role="status" aria-live="polite"></div>
+        </section>
+    </div>
+    {% include 'footer.html' %}
+
+{% endblock %}  
+
+
+{%block js %}
+  <script src="{{ url_for('static', filename='scripts/jquery.js') }}"></script>
+  <script src="{{ url_for('static', filename='scripts/profile.js') }}"></script>
+{% endblock %}
+

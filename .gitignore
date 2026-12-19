@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+.pytest_cache/
+instance/
+static/uploads/profiles/*
+!static/uploads/profiles/.gitkeep
+.DS_Store

@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+{% block title %}
+  <title>Student Portal Form | Startocode</title>
+{% endblock%}
+{% block styles %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/registrationForm.css') }}" type="text/css" />
+{% endblock%}
+  
+{%block content %}
+  {% with name="Student Registration" %}
+    {% include 'header.html' %}
+  {% endwith %}
+  <div class="portal-main">
+      <section class="portal-sheet" aria-labelledby="portal-form-title">
+        <h1 id="portal-form-title" class="portal-heading">Student Portal Form</h1>
+        <p class="portal-note">Please fill in all required information</p>
+
+        <!-- Failure / Status Notification -->
+        <div id="form-notification" class="portal-alert hidden" role="alert"></div>
+
+        <form id="registration-form" enctype="multipart/form-data" action="#" method="post" novalidate >
+          <!-- Personal Information Section -->
+          <div class="section-banner">Personal Information</div>
+
+          <!-- Upload Image -->
+          <div class="form-row">
+            <div class="form-col">
+              <label for="profile_image" class="field-label">Upload Image:</label>
+              <input
+                type="file"
+                id="profile_image"
+                name="profile_image"
+                accept="image/*"
+                class="file-box"
+                required
+              />
+            </div>
+            <div class="form-col"></div>
+          </div>
+
+          <!-- FirstName & MiddleName -->
+          <div class="form-row">
+            <div class="form-col">
+              <label for="first_name" class="field-label">FirstName</label>
+              <input
+                type="text"
+                id="first_name"
+                name="first_name"
+                placeholder="Enter FirstName"
+                class="text-input"
+                required
+              />
+            </div>
+            <div class="form-col">
+              <label for="middle_name" class="field-label">MiddleName</label>
+              <input
+                type="text"
+                id="middle_name"
+                name="middle_name"
+                placeholder="Enter MiddleName"
+                class="text-input"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- LastName & Email -->
+          <div class="form-row">
+            <div class="form-col">
+              <label for="last_name" class="field-label">LastName</label>
+              <input
+                type="text"
+                id="last_name"
+                name="last_name"
+                placeholder="Enter LastName"
+                class="text-input"
+                required
+              />
+            </div>
+            <div class="form-col">
+              <label for="email" class="field-label">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter Email Address"
+                class="text-input"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Date Of Birth & Gender (Male / Female) -->
+          <div class="form-row align-center">
+            <div class="form-col">
+              <label for="dob" class="field-label">Date Of Birth</label>
+              <input
+                type="date"
+                id="dob"
+                name="dob"
+                class="text-input"
+                required
+              />
+            </div>
+            <div class="form-col">
+              <div class="gender-group" role="radiogroup" aria-label="Gender">
+                <label class="gender-option">
+                  <span>Male</span>
+                  <input type="radio" name="gender" value="Male" required />
+                </label>
+                <label class="gender-option">
+                  <span>Female</span>
+                  <input type="radio" name="gender" value="Female" required />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone Number & Address -->
+          <div class="form-row">
+            <div class="form-col">
+              <label for="phone_number" class="field-label">Phone Number</label>
+              <input
+                type="tel"
+                id="phone_number"
+                name="phone_number"
+                placeholder="Enter PhoneNumber"
+                class="text-input"
+                required
+              />
+            </div>
+            <div class="form-col">
+              <label for="address" class="field-label">Address</label>
+              <textarea
+                id="address"
+                name="address"
+                rows="2"
+                placeholder="Enter Address"
+                class="textarea-input"
+                required
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- State Of Origin & Local Government (Async Select Boxes) -->
+          <div class="form-row">
+            <div class="form-col">
+              <label for="state_of_origin" class="field-label">State Of Origin</label>
+              <select
+                id="state_of_origin"
+                name="state_of_origin"
+                class="select-input"
+                required
+              >
+                <option value="">Select-State</option>
+              </select>
+            </div>
+            <div class="form-col">
+              <label for="local_government" class="field-label">Local Government</label>
+              <select
+                id="local_government"
+                name="local_government"
+                class="select-input"
+                required
+              >
+                <option value="">Select-Local-Government</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Next Of Kin -->
+          <div class="form-row">
+            <div class="form-col">
+              <label for="next_of_kin" class="field-label">Next Of Kin</label>
+              <input
+                type="text"
+                id="next_of_kin"
+                name="next_of_kin"
+                placeholder="Enter The Name OF NextOfKin"
+                class="text-input"
+                required
+              />
+            </div>
+            <div class="form-col"></div>
+          </div>
+
+          <!-- Academics Related Information Section -->
+          <div class="section-banner">Academics Related Information</div>
+
+          <!-- Jamb Score (Number Input) -->
+          <div class="form-row">
+            <div class="form-col">
+              <label for="jamb_score" class="field-label">Jamb Score</label>
+              <input
+                type="number"
+                id="jamb_score"
+                name="jamb_score"
+                min="0"
+                max="400"
+                placeholder="Enter Jamb Score"
+                class="text-input"
+                required
+              />
+            </div>
+            <div class="form-col"></div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="submit-wrap">
+            <button type="submit" id="submit-btn" class="portal-submit-btn">
+              Submit
+            </button>
+          </div>
+        </form>
+      </section>
+  </div> 
+  {% include 'footer.html' %}
+
+{% endblock %}  
+{%block js %}
+  <script src="{{ url_for('static', filename='scripts/states.js') }}"></script>
+  <script src="{{ url_for('static', filename='scripts/RegistrationForm.js') }}"></script>
+{% endblock %}
+
