@@ -225,10 +225,10 @@ CREATE TABLE IF NOT EXISTS studentRecords (
     first_name VARCHAR(100) NOT NULL,
     middle_name VARCHAR(100),
     last_name VARCHAR(100) NOT NULL,
-    email VARCHAR(150) NOT NULL,
+    email VARCHAR(150) UNIQUE NOT NULL,
     dob DATE,
     gender VARCHAR(30),
-    phone_number VARCHAR(30),
+    phone_number VARCHAR(30) UNIQUE,
     address VARCHAR(255) NOT NULL,
     state_of_origin VARCHAR(100),
     local_government VARCHAR(100),
@@ -258,4 +258,4 @@ CREATE TABLE IF NOT EXISTS studentRecords (
 
 ## License
 
-All rights reserved © **Startocode** 2023.
+All rights reserved © **GILBERT GRUNITZKY** 2023.
