@@ -11,43 +11,6 @@
 * {
   box-sizing: border-box;
 }
-.introHeader {
-    position: relative;
-    display: block;
-    font-family: 'Courier New', Courier, monospace;
-    font-size: medium;
-    background-color:#6b3fa0;
-    color:white;
-    flex-wrap: wrap;
-}
-
-.navBar {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0.75rem 2rem;
-}
-
-.nav-list {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  gap: 1.75rem;
-}
-
-.nav-list li:last-child {
-  margin-left: auto;
-}
-
-.nav-list a {
-  text-decoration: none;
-  color: #f3e8ff;
-  font-size: 0.95rem;
-  font-weight: 500;
-}
-
-.nav-list a:hover {
-  color: #ffffff;
-}
 
 body {
   margin: 0;
@@ -219,13 +182,7 @@ body {
   color: #b42318;
 }
 
-.footer {
-  background: var(--purple);
-  color: rgba(255, 255, 255, 0.92);
-  text-align: center;
-  padding: 18px 16px;
-  font-size: 0.9rem;
-}
+
 
 @media (max-width: 820px) {
   .profile-layout {

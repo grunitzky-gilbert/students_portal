@@ -1,0 +1,39 @@
+/* Header & Navbar */
+
+.introHeader{
+    position: relative;
+    display: block;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: medium;
+    background-color:#6b3fa0;
+    color:white;
+    flex-wrap: wrap; 
+}
+/* reset default list style */
+.navBar{
+    background-color: transparent;
+    padding: 0 1rem;
+}
+.nav-list{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap:0.5rem;
+}
+
+.nav-list a{
+    text-decoration: none;
+    color:white;
+    font-weight: bolder;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: medium;
+}
+.nav-list a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.nav-list li:last-child {
+  margin-left: auto;
+}

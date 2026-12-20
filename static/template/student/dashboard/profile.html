@@ -15,11 +15,22 @@
             <!-- Left ID Card -->
             <aside class="profile-card">
                 <div class="avatar-wrap" aria-hidden="true">
-                    <svg viewBox="0 0 120 120" class="avatar-svg">
-                        <circle cx="60" cy="40" r="22" fill="#2d3138" />
-                        <path d="M20 112c2-24 19-38 40-38s38 14 40 38" fill="#2d3138" />
-                        <path d="M38 35c2-15 14-23 26-22 12 1 19 8 20 18-10-4-23-4-46 4z" fill="#1d2024" />
-                    </svg>
+                {% if student.profile_image %}
+                        <img
+                            src="{{ url_for('static', filename='uploads/profiles/' + student.profile_image) }}"
+                            alt="Student Avatar"
+                            class="avatar-img"
+                            width="120"
+                            height="120"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                        />
+                    {% else %}
+                        <svg viewBox="0 0 120 120" class="avatar-svg">
+                            <circle cx="60" cy="40" r="22" fill="#2d3138" />
+                            <path d="M20 112c2-24 19-38 40-38s38 14 40 38" fill="#2d3138" />
+                            <path d="M38 35c2-15 14-23 26-22 12 1 19 8 20 18-10-4-23-4-46 4z" fill="#1d2024" />
+                        </svg>
+                    {% endif %}
                 </div>
                 <h1 class="student-name">{{ student.first_name }} {{ student.middle_name }} {{ student.last_name }}</h1>
                 <span id="status-badge" class="status-badge">{{ student.admission_status }}</span>
