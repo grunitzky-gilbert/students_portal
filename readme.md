@@ -106,7 +106,7 @@ startocode-student-portal/
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/grunitzky-gilbert/startocode-student-portal.git
+   git clone https://github.com/grunitzky-gilbert/students_portal.git
    cd startocode-student-portal
    ```
 
