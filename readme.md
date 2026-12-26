@@ -107,7 +107,7 @@ startocode-student-portal/
 
    ```bash
    git clone https://github.com/grunitzky-gilbert/students_portal.git
-   cd startocode-student-portal
+   cd students_portal
    ```
 
 2. **Create and activate a virtual environment**
